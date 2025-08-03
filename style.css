@@ -1,0 +1,431 @@
+/* Reset e configurações base */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-color: #ff6b9d;
+    --secondary-color: #ff8fb1;
+    --accent-color: #ffc2d1;
+    --text-color: #2c2c2c;
+    --light-text: #666;
+    --background-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    --card-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    --transition: all 0.3s ease;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: var(--background-gradient);
+    min-height: 100vh;
+    color: var(--text-color);
+    overflow-x: hidden;
+}
+
+.container {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+/* Corações flutuantes de fundo */
+.hearts-background {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.heart {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: var(--primary-color);
+    transform: rotate(-45deg);
+    opacity: 0.3;
+    animation: float 6s infinite ease-in-out;
+}
+
+.heart:before,
+.heart:after {
+    content: '';
+    width: 20px;
+    height: 20px;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--primary-color);
+    border-radius: 50%;
+}
+
+.heart:before {
+    top: -50%;
+}
+
+.heart:after {
+    bottom: -50%;
+    left: 0;
+    transform: none;
+}
+
+/* Posicionamento e animação dos corações */
+.heart:nth-child(1) {
+    top: 10%;
+    left: 10%;
+    animation-delay: 0s;
+}
+
+.heart:nth-child(2) {
+    top: 20%;
+    right: 15%;
+    animation-delay: 1s;
+}
+
+.heart:nth-child(3) {
+    top: 50%;
+    left: 5%;
+    animation-delay: 2s;
+}
+
+.heart:nth-child(4) {
+    top: 70%;
+    right: 20%;
+    animation-delay: 3s;
+}
+
+.heart:nth-child(5) {
+    top: 30%;
+    left: 80%;
+    animation-delay: 4s;
+}
+
+.heart:nth-child(6) {
+    top: 80%;
+    left: 70%;
+    animation-delay: 5s;
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: rotate(-45deg) translateY(0px);
+        opacity: 0.3;
+    }
+    50% {
+        transform: rotate(-45deg) translateY(-20px);
+        opacity: 0.6;
+    }
+}
+
+/* Conteúdo principal */
+.content {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    box-shadow: var(--card-shadow);
+    padding: 30px 20px;
+    max-width: 400px;
+    width: 100%;
+    text-align: center;
+    position: relative;
+    z-index: 2;
+}
+
+/* Título principal */
+.hero {
+    margin-bottom: 30px;
+}
+
+.main-title {
+    font-family: 'Dancing Script', cursive;
+    font-size: 3.5rem;
+    font-weight: 700;
+    margin-bottom: 15px;
+    line-height: 1.2;
+}
+
+.word {
+    display: inline-block;
+    animation: slideInUp 1s ease-out forwards;
+    opacity: 0;
+    transform: translateY(50px);
+}
+
+.word:nth-child(1) {
+    animation-delay: 0.2s;
+    color: var(--primary-color);
+}
+
+.word:nth-child(2) {
+    animation-delay: 0.4s;
+    color: var(--secondary-color);
+}
+
+.word.love {
+    animation-delay: 0.6s;
+    color: var(--primary-color);
+    font-size: 4rem;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+@keyframes slideInUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.subtitle {
+    opacity: 0;
+    animation: fadeIn 1s ease-out 1.2s forwards;
+}
+
+.subtitle p {
+    font-style: italic;
+    color: var(--light-text);
+    font-size: 0.9rem;
+}
+
+@keyframes fadeIn {
+    to {
+        opacity: 1;
+    }
+}
+
+/* Mensagem de amor */
+.love-message {
+    margin-bottom: 30px;
+}
+
+.message-card {
+    opacity: 0;
+    animation: slideInUp 1s ease-out 1.5s forwards;
+}
+
+.card-content h2 {
+    color: var(--primary-color);
+    margin-bottom: 15px;
+    font-size: 1.5rem;
+}
+
+.card-content p {
+    line-height: 1.6;
+    margin-bottom: 20px;
+    color: var(--text-color);
+}
+
+.love-quotes {
+    background: linear-gradient(135deg, var(--accent-color), rgba(255, 194, 209, 0.3));
+    padding: 15px;
+    border-radius: 15px;
+    margin: 20px 0;
+    border-left: 4px solid var(--primary-color);
+}
+
+.love-quotes blockquote {
+    font-style: italic;
+    font-size: 0.95rem;
+    color: var(--text-color);
+}
+
+/* Coração interativo */
+.interactive-heart {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    padding: 20px;
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    border-radius: 50px;
+    cursor: pointer;
+    transition: var(--transition);
+    margin: 20px auto;
+    max-width: 150px;
+    user-select: none;
+}
+
+.interactive-heart:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 25px rgba(255, 107, 157, 0.3);
+}
+
+.interactive-heart:active {
+    transform: scale(0.95);
+}
+
+.heart-emoji {
+    font-size: 2rem;
+    animation: heartbeat 1.5s infinite;
+}
+
+@keyframes heartbeat {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.1);
+    }
+}
+
+.heart-text {
+    color: white;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+/* Seção de memórias */
+.memories {
+    margin-bottom: 30px;
+    opacity: 0;
+    animation: slideInUp 1s ease-out 1.8s forwards;
+}
+
+.memories h3 {
+    color: var(--primary-color);
+    margin-bottom: 20px;
+    font-size: 1.3rem;
+}
+
+.memory-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.memory-item {
+    background: rgba(255, 255, 255, 0.8);
+    padding: 15px 10px;
+    border-radius: 15px;
+    transition: var(--transition);
+    border: 2px solid transparent;
+}
+
+.memory-item:hover {
+    transform: translateY(-5px);
+    border-color: var(--primary-color);
+    background: rgba(255, 255, 255, 1);
+}
+
+.memory-icon {
+    font-size: 1.5rem;
+    margin-bottom: 8px;
+}
+
+.memory-item p {
+    font-size: 0.8rem;
+    color: var(--text-color);
+    font-weight: 500;
+}
+
+/* Footer */
+.footer {
+    opacity: 0;
+    animation: slideInUp 1s ease-out 2.1s forwards;
+}
+
+.footer p {
+    margin-bottom: 5px;
+    color: var(--light-text);
+}
+
+.signature {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.5rem;
+    color: var(--primary-color);
+    font-weight: 700;
+}
+
+.date {
+    font-size: 0.8rem;
+    color: var(--light-text);
+    margin-top: 10px;
+}
+
+/* Efeito de estrelinhas */
+.sparkles {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 10;
+}
+
+.sparkle {
+    position: absolute;
+    color: #ffd700;
+    font-size: 1rem;
+    opacity: 0;
+    animation: sparkle 2s ease-out forwards;
+}
+
+@keyframes sparkle {
+    0% {
+        opacity: 0;
+        transform: scale(0) rotate(0deg);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1) rotate(180deg);
+    }
+    100% {
+        opacity: 0;
+        transform: scale(0) rotate(360deg);
+    }
+}
+
+/* Responsividade para tablets */
+@media (min-width: 768px) {
+    .content {
+        max-width: 500px;
+        padding: 40px 30px;
+    }
+    
+    .main-title {
+        font-size: 4rem;
+    }
+    
+    .word.love {
+        font-size: 4.5rem;
+    }
+    
+    .memory-grid {
+        gap: 20px;
+    }
+    
+    .memory-item {
+        padding: 20px 15px;
+    }
+}
+
+/* Responsividade para desktop */
+@media (min-width: 1024px) {
+    .content {
+        max-width: 600px;
+        padding: 50px 40px;
+    }
+    
+    .main-title {
+        font-size: 5rem;
+    }
+    
+    .word.love {
+        font-size: 5.5rem;
+    }
+    
+    .card-content p {
+        font-size: 1.1rem;
+    }
+    
+    .love-quotes blockquote {
+        font-size: 1.1rem;
+    }
+}
