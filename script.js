@@ -11,14 +11,168 @@ const attemptCount = document.getElementById('attemptCount');
 const sparklesContainer = document.getElementById('sparkles');
 const catMikasa = document.getElementById('catMikasa');
 
+// Elementos do modal de motivos
+const questionBtn = document.getElementById('questionBtn');
+const reasonsModal = document.getElementById('reasonsModal');
+const reasonsQuestion = document.getElementById('reasonsQuestion');
+const reasonsList = document.getElementById('reasonsList');
+const wantKnowBtn = document.getElementById('wantKnowBtn');
+const closeModalBtn = document.getElementById('closeModalBtn');
+const backBtn = document.getElementById('backBtn');
+const reasonsContent = document.getElementById('reasonsContent');
+const progressFill = document.getElementById('progressFill');
+const progressText = document.getElementById('progressText');
+
 // Variáveis de controle
 let escapeAttempts = 0;
 const maxAttempts = 5;
 let isEscaping = false;
 let catClickCount = 0;
+let reasonsGenerated = 0;
+const totalReasons = 10000;
 
 // Array de emojis para efeitos especiais
 const loveEmojis = ['✨', '💖', '💕', '💝', '🌟', '💫', '❤️', '💗', '🦋', '🌺'];
+
+// Templates para gerar motivos criativos
+const reasonTemplates = [
+    // Motivos sobre características físicas
+    "Pelo jeito que você {ação} quando {situação}",
+    "Por causa do seu sorriso que {descrição}",
+    "Pelos seus olhos que {descrição}",
+    "Pelo som da sua risada que {descrição}",
+    "Pelo jeito que você me olha quando {situação}",
+    
+    // Motivos sobre personalidade
+    "Por você ser {adjetivo} mesmo quando {situação}",
+    "Pela sua forma única de {ação}",
+    "Por você sempre {ação} quando eu {situação}",
+    "Pela sua capacidade de {ação}",
+    "Por você ser a pessoa que {descrição}",
+    
+    // Motivos sobre momentos juntos
+    "Por aquele momento quando você {ação}",
+    "Pela vez que você {ação} e eu {reação}",
+    "Por todos os momentos que {descrição}",
+    "Pela forma como você {ação} durante {situação}",
+    
+    // Motivos sobre sentimentos
+    "Por você me fazer sentir {sentimento}",
+    "Por despertar em mim {sentimento}",
+    "Por me ensinar o que é {sentimento}",
+    "Por você ser meu {substantivo}",
+    
+    // Motivos sobre futuro
+    "Por querer {ação} com você para sempre",
+    "Por sonhar em {ação} ao seu lado",
+    "Por imaginar nosso futuro {descrição}",
+    
+    // Motivos únicos e específicos
+    "Por você {ação} de um jeito que ninguém mais consegue",
+    "Pelo jeito que você {ação} e faz meu coração {reação}",
+    "Por ser a única pessoa que {ação}",
+    
+    // Motivos poéticos
+    "Por você ser {metáfora}",
+    "Por transformar {situação} em {resultado}",
+    "Por ser a {metáfora} da minha vida"
+];
+
+const reasonWords = {
+    ação: [
+        "sorri", "ri", "me abraça", "me beija", "dança", "canta", "dorme", "acorda",
+        "cozinha", "me surpreende", "me consola", "brinca", "me protege", "cuida de mim",
+        "me escuta", "sonha", "me ama", "existe", "respira", "caminha", "corre",
+        "estuda", "trabalha", "se dedica", "me apoia", "confia em mim", "me perdoa",
+        "me entende", "me completa", "brilha", "ilumina minha vida", "me inspira"
+    ],
+    
+    situação: [
+        "estou triste", "preciso de você", "estamos juntos", "acordo de manhã",
+        "está chovendo", "assistimos filmes", "estamos conversando", "estou nervoso",
+        "temos problemas", "estamos felizes", "viajamos", "cozinhamos juntos",
+        "caminhamos pela rua", "está frio", "está calor", "é noite", "é dia",
+        "estamos abraçados", "dançamos", "rimos juntos", "planejamos o futuro"
+    ],
+    
+    descrição: [
+        "ilumina qualquer ambiente", "aquece meu coração", "me faz esquecer todos os problemas",
+        "é mais bonito que o sol", "me dá paz", "é música para meus ouvidos",
+        "me faz sentir em casa", "é pura magia", "me deixa sem palavras",
+        "é como um abraço da alma", "me faz acreditar em milagres", "é meu lugar favorito",
+        "me lembra que tudo vale a pena", "é como uma melodia perfeita",
+        "me transporta para outro mundo", "é minha fonte de inspiração"
+    ],
+    
+    adjetivo: [
+        "carinhosa", "inteligente", "engraçada", "corajosa", "determinada", "sensível",
+        "compreensiva", "paciente", "generosa", "sincera", "leal", "criativa",
+        "independente", "forte", "doce", "gentil", "única", "especial", "perfeita",
+        "linda", "maravilhosa", "incrível", "extraordinária", "surpreendente"
+    ],
+    
+    sentimento: [
+        "o amor mais puro", "felicidade completa", "paz interior", "segurança",
+        "confiança", "gratidão infinita", "alegria", "esperança", "tranquilidade",
+        "plenitude", "êxtase", "serenidade", "contentamento", "bem-estar",
+        "harmonia", "satisfação", "realização", "completude"
+    ],
+    
+    substantivo: [
+        "porto seguro", "melhor amiga", "alma gêmea", "companheira", "inspiração",
+        "razão de viver", "fonte de alegria", "tesouro", "presente de Deus",
+        "maior amor", "sonho realizado", "destino", "sorte", "milagre",
+        "anjo da guarda", "luz", "estrela", "sol", "universo"
+    ],
+    
+    metáfora: [
+        "a primavera que chegou na minha vida", "o sol que aquece meus dias",
+        "a lua que ilumina minhas noites", "a estrela que guia meu caminho",
+        "a música mais bonita que já ouvi", "o livro mais interessante que já li",
+        "a obra de arte mais perfeita", "o poema mais belo já escrito",
+        "a flor mais linda do jardim", "o diamante mais raro do mundo"
+    ],
+    
+    reação: [
+        "bate mais forte", "pula de alegria", "se enche de amor", "derrete",
+        "vibra de felicidade", "sorri", "se acalma", "se emociona", "dispara",
+        "para no tempo", "esquece o mundo", "se aquece", "se completa"
+    ],
+    
+    resultado: [
+        "momentos mágicos", "memórias especiais", "alegria pura", "amor verdadeiro",
+        "felicidade eterna", "sonhos realizados", "milagres", "magia",
+        "perfeição", "paraíso", "conto de fadas", "história de amor"
+    ]
+};
+
+// Função para gerar um motivo aleatório
+function generateReason(number) {
+    const template = reasonTemplates[Math.floor(Math.random() * reasonTemplates.length)];
+    let reason = template;
+    
+    // Substitui placeholders pelos valores aleatórios
+    Object.keys(reasonWords).forEach(category => {
+        const placeholder = `{${category}}`;
+        if (reason.includes(placeholder)) {
+            const randomWord = reasonWords[category][Math.floor(Math.random() * reasonWords[category].length)];
+            reason = reason.replace(placeholder, randomWord);
+        }
+    });
+    
+    // Motivos especiais para números específicos
+    if (number === 1) return "Por você existir e fazer minha vida ter sentido";
+    if (number === 100) return "Por cada segundo que passamos juntos ser perfeito";
+    if (number === 500) return "Por você ser a pessoa mais incrível que já conheci";
+    if (number === 1000) return "Por mil e uma razões que descobri ao te amar";
+    if (number === 2024) return "Por você ter chegado na minha vida no momento perfeito";
+    if (number === 5000) return "Por cada batida do meu coração gritar seu nome";
+    if (number === 7777) return "Por você ser meu número da sorte, meu tudo";
+    if (number === 9999) return "Por já estarmos quase no fim e eu só querer mais";
+    if (number === 10000) return "Por todos esses motivos e infinitos outros que ainda vou descobrir. EU TE AMO! 💖";
+    
+    return reason.charAt(0).toUpperCase() + reason.slice(1);
+}
 
 // Função para criar estrelinhas/sparkles
 function createSparkle(x, y) {
@@ -282,6 +436,134 @@ function showCatMessage(message) {
     }, 2500);
 }
 
+// Funções do modal de motivos
+function openReasonsModal() {
+    reasonsModal.style.display = 'flex';
+    reasonsQuestion.style.display = 'block';
+    reasonsList.style.display = 'none';
+    
+    // Efeitos especiais
+    vibrateDevice();
+    for (let i = 0; i < 5; i++) {
+        setTimeout(() => {
+            const x = Math.random() * window.innerWidth;
+            const y = Math.random() * window.innerHeight;
+            createSparkle(x, y);
+        }, i * 100);
+    }
+}
+
+function closeReasonsModal() {
+    reasonsModal.style.animation = 'modalDisappear 0.5s ease-in forwards';
+    setTimeout(() => {
+        reasonsModal.style.display = 'none';
+        reasonsModal.style.animation = '';
+        resetReasonsList();
+    }, 500);
+}
+
+function showReasonsList() {
+    reasonsQuestion.style.display = 'none';
+    reasonsList.style.display = 'block';
+    reasonsGenerated = 0;
+    reasonsContent.innerHTML = '';
+    
+    // Inicia a geração dos motivos
+    generateReasonsGradually();
+}
+
+function generateReasonsGradually() {
+    const batchSize = 20; // Gera 20 motivos por vez
+    const delay = 100; // Delay entre cada motivo
+    
+    function generateBatch() {
+        for (let i = 0; i < batchSize && reasonsGenerated < totalReasons; i++) {
+            reasonsGenerated++;
+            
+            setTimeout(() => {
+                const reasonElement = document.createElement('div');
+                reasonElement.className = 'reason-item';
+                reasonElement.style.animationDelay = `${i * 0.05}s`;
+                
+                reasonElement.innerHTML = `
+                    <div class="reason-number">Motivo ${reasonsGenerated}:</div>
+                    <div class="reason-text">${generateReason(reasonsGenerated)}</div>
+                `;
+                
+                reasonsContent.appendChild(reasonElement);
+                
+                // Atualiza barra de progresso
+                const progress = (reasonsGenerated / totalReasons) * 100;
+                progressFill.style.width = `${progress}%`;
+                progressText.textContent = `Carregando motivos... ${reasonsGenerated}/${totalReasons}`;
+                
+                // Scroll automático para mostrar os novos motivos
+                if (reasonsGenerated % 5 === 0) {
+                    reasonElement.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                }
+                
+                // Efeito especial a cada 100 motivos
+                if (reasonsGenerated % 100 === 0) {
+                    createCelebrationEffect();
+                }
+                
+                // Quando terminar
+                if (reasonsGenerated === totalReasons) {
+                    progressText.textContent = `💖 Todos os ${totalReasons} motivos carregados! 💖`;
+                    createFinalCelebration();
+                }
+            }, i * delay);
+        }
+        
+        // Continua gerando se ainda não terminou
+        if (reasonsGenerated < totalReasons) {
+            setTimeout(generateBatch, batchSize * delay + 500);
+        }
+    }
+    
+    generateBatch();
+}
+
+function createCelebrationEffect() {
+    for (let i = 0; i < 10; i++) {
+        setTimeout(() => {
+            const x = Math.random() * window.innerWidth;
+            const y = Math.random() * window.innerHeight;
+            createSparkle(x, y);
+        }, i * 50);
+    }
+    vibrateDevice();
+}
+
+function createFinalCelebration() {
+    // Celebração épica para o final
+    for (let i = 0; i < 50; i++) {
+        setTimeout(() => {
+            const x = Math.random() * window.innerWidth;
+            const y = Math.random() * window.innerHeight;
+            createSparkle(x, y);
+        }, i * 100);
+    }
+    
+    // Vibração especial
+    if (navigator.vibrate) {
+        navigator.vibrate([200, 100, 200, 100, 200]);
+    }
+}
+
+function resetReasonsList() {
+    reasonsGenerated = 0;
+    reasonsContent.innerHTML = '';
+    progressFill.style.width = '0%';
+    progressText.textContent = 'Carregando motivos... 0/10000';
+}
+
+function backToQuestion() {
+    reasonsList.style.display = 'none';
+    reasonsQuestion.style.display = 'block';
+    resetReasonsList();
+}
+
 // Função para fechar a carta
 function closeLetter() {
     letterContent.style.animation = 'letterClose 0.5s ease-in forwards';
@@ -342,6 +624,12 @@ noBtn.addEventListener('mouseleave', removeNervousEffect);
 noBtn.addEventListener('mouseover', handleNoHover);
 letterEnvelope.addEventListener('click', openEnvelope);
 closeBtn.addEventListener('click', closeLetter);
+
+// Event listeners do modal de motivos
+questionBtn.addEventListener('click', openReasonsModal);
+closeModalBtn.addEventListener('click', closeReasonsModal);
+wantKnowBtn.addEventListener('click', showReasonsList);
+backBtn.addEventListener('click', backToQuestion);
 
 // Event listener para o gatinho
 if (catMikasa) {
@@ -414,6 +702,17 @@ additionalStyles.textContent = `
         }
         75% {
             transform: translateX(2px) scale(0.98);
+        }
+    }
+    
+    @keyframes modalDisappear {
+        from {
+            opacity: 1;
+            transform: scale(1) translateY(0);
+        }
+        to {
+            opacity: 0;
+            transform: scale(0.8) translateY(50px);
         }
     }
 `;

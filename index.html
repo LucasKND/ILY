@@ -31,6 +31,11 @@
             <div class="attempts-counter" id="attemptsCounter" style="display: none;">
                 <p>Tentativas de fugir: <span id="attemptCount">0</span>/5</p>
             </div>
+            
+            <!-- Botão de interrogação -->
+            <button class="btn-question" id="questionBtn" title="Quer saber os porquês?">
+                ❓
+            </button>
         </div>
     </div>
 
@@ -106,6 +111,38 @@
                 </div>
                 
                 <button class="btn btn-close" id="closeBtn">Fechar carta 💕</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal dos motivos -->
+    <div class="reasons-modal" id="reasonsModal" style="display: none;">
+        <div class="reasons-container">
+            <div class="reasons-question" id="reasonsQuestion">
+                <h2>Você quer saber os porquês? 🤔💕</h2>
+                <p>Tenho exatamente <strong>10.000 motivos</strong> pelos quais te amo!</p>
+                <div class="reasons-buttons">
+                    <button class="btn btn-want-know" id="wantKnowBtn">Quero saber! 😍</button>
+                    <button class="btn btn-close-modal" id="closeModalBtn">Fechar ❌</button>
+                </div>
+            </div>
+            
+            <div class="reasons-list" id="reasonsList" style="display: none;">
+                <div class="reasons-header">
+                    <h2>10.000 Motivos Pelos Quais Eu Te Amo 💖</h2>
+                    <div class="progress-container">
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progressFill"></div>
+                        </div>
+                        <span class="progress-text" id="progressText">Carregando motivos... 0/10000</span>
+                    </div>
+                </div>
+                
+                <div class="reasons-content" id="reasonsContent">
+                    <!-- Os motivos serão inseridos aqui pelo JavaScript -->
+                </div>
+                
+                <button class="btn btn-back" id="backBtn">Voltar 💕</button>
             </div>
         </div>
     </div>
