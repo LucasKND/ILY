@@ -3,67 +3,115 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Eu Te Amo ❤️</title>
+    <title>💕 Minha Cartinha de Amor 💕</title>
     <link rel="stylesheet" href="style.css">
     <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
 </head>
 <body>
-    <div class="container">
-        <!-- Corações flutuantes de fundo -->
-        <div class="hearts-background">
-            <div class="heart"></div>
-            <div class="heart"></div>
-            <div class="heart"></div>
-            <div class="heart"></div>
-            <div class="heart"></div>
-            <div class="heart"></div>
+    <!-- Corações flutuantes de fundo -->
+    <div class="hearts-background">
+        <div class="heart"></div>
+        <div class="heart"></div>
+        <div class="heart"></div>
+        <div class="heart"></div>
+        <div class="heart"></div>
+        <div class="heart"></div>
+    </div>
+
+    <!-- Tela inicial com pergunta -->
+    <div class="question-screen" id="questionScreen">
+        <div class="question-container">
+            <h1 class="main-question">Eu te amo,<br>leia minha cartinha? 💕</h1>
+            
+            <div class="buttons-container">
+                <button class="btn btn-yes" id="yesBtn">Ler cartinha 💌</button>
+                <button class="btn btn-no" id="noBtn">Não quero 😔</button>
+            </div>
+            
+            <div class="attempts-counter" id="attemptsCounter" style="display: none;">
+                <p>Tentativas de fugir: <span id="attemptCount">0</span>/5</p>
+            </div>
         </div>
+    </div>
 
-        <!-- Conteúdo principal -->
-        <main class="content">
-            <header class="hero">
-                <h1 class="main-title">
-                    <span class="word">Eu</span>
-                    <span class="word">Te</span>
-                    <span class="word love">Amo</span>
-                </h1>
-                <div class="subtitle">
-                    <p>Cada batida do meu coração sussurra seu nome</p>
-                </div>
-            </header>
-
-            <section class="love-message">
-                <div class="message-card">
-                    <div class="card-content">
-                        <h2>Meu Amor</h2>
-                        <p>Você é a razão do meu sorriso, a luz dos meus dias e a paz das minhas noites. Cada momento ao seu lado é um presente que guardo no coração.</p>
-                        
-                        <div class="love-quotes">
-                            <blockquote>
-                                "Em seus olhos encontrei meu lar, em seus braços encontrei minha paz."
-                            </blockquote>
-                        </div>
-
-                        <div class="interactive-heart" id="heartButton">
-                            <span class="heart-emoji">💖</span>
-                            <span class="heart-text">Toque aqui</span>
-                        </div>
+    <!-- Tela da carta -->
+    <div class="letter-screen" id="letterScreen" style="display: none;">
+        <div class="letter-container">
+            <div class="letter-envelope" id="letterEnvelope">
+                <div class="envelope-top"></div>
+                <div class="envelope-body">
+                    <div class="envelope-front">
+                        <div class="envelope-heart">💕</div>
+                        <p class="envelope-text">Clique para abrir</p>
                     </div>
                 </div>
-            </section>
+                <div class="envelope-flap"></div>
+            </div>
 
-        
+            <div class="letter-content" id="letterContent" style="display: none;">
+                <!-- Gatinho Mikasa passeando -->
+                <div class="cat-mikasa" id="catMikasa">
+                    <div class="cat-body">
+                        <div class="cat-head">
+                            <div class="cat-ears">
+                                <div class="cat-ear"></div>
+                                <div class="cat-ear"></div>
+                            </div>
+                            <div class="cat-face">
+                                <div class="cat-eyes">
+                                    <div class="cat-eye"></div>
+                                    <div class="cat-eye"></div>
+                                </div>
+                                <div class="cat-nose"></div>
+                                <div class="cat-mouth">
+                                    <div class="cat-whiskers left"></div>
+                                    <div class="cat-whiskers right"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="cat-torso"></div>
+                        <div class="cat-legs">
+                            <div class="cat-leg"></div>
+                            <div class="cat-leg"></div>
+                            <div class="cat-leg"></div>
+                            <div class="cat-leg"></div>
+                        </div>
+                        <div class="cat-tail"></div>
+                    </div>
+                    <div class="cat-name">Mikasa 🐾</div>
+                </div>
 
-            <footer class="footer">
-                <p>Com todo meu amor,</p>
-                <p class="signature">Lucas ❤️</p>
-                <div class="date">Agosto de 2025</div>
-            </footer>
-        </main>
-
-        <!-- Overlay para efeitos especiais -->
-        <div class="sparkles" id="sparkles"></div>
+                <div class="letter-paper">
+                    <div class="letter-header">
+                        <h2>Minha Querida Julya 💖</h2>
+                        <div class="date">Agosto de 2025</div>
+                    </div>
+                    
+                    <div class="letter-body">
+                        <p>Desde o momento em que te conheci, meu coração soube que você era especial. Cada dia ao seu lado é um presente, e eu não trocaria nada por esses momentos únicos que vivemos juntos.</p>
+                        
+                        <p>Você ilumina minha vida de uma maneira que eu nunca imaginei possível. Seu sorriso é capaz de transformar qualquer dia ruim em algo mágico, e seus abraços são meu lugar favorito no mundo inteiro.</p>
+                    
+                        
+                        <p>Quero criar milhões de memórias ao seu lado, viajar pelo mundo de mãos dadas, acordar todos os dias sabendo que você está comigo, e envelhecer ao seu lado vendo nosso amor crescer a cada dia.</p>
+                        
+                        <p class="letter-final">Eu te amo mais do que as palavras podem expressar, mais do que as estrelas no céu, mais do que o infinito pode medir. Você é minha pessoa, meu amor, minha vida.</p>
+                    </div>
+                    
+                    <div class="letter-footer">
+                        <p>Com todo meu amor e carinho,</p>
+                        <div class="signature">Lucas ❤️</div>
+                        <div class="ps">P.S.: Obrigado por me fazer o homem mais feliz do mundo!</div>
+                    </div>
+                </div>
+                
+                <button class="btn btn-close" id="closeBtn">Fechar carta 💕</button>
+            </div>
+        </div>
     </div>
+
+    <!-- Overlay para efeitos especiais -->
+    <div class="sparkles" id="sparkles"></div>
 
     <script src="script.js"></script>
 </body>

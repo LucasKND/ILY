@@ -14,6 +14,7 @@
     --background-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
     --card-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
     --transition: all 0.3s ease;
+    --letter-bg: #f8f5f1;
 }
 
 body {
@@ -22,15 +23,7 @@ body {
     min-height: 100vh;
     color: var(--text-color);
     overflow-x: hidden;
-}
-
-.container {
     position: relative;
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 20px;
 }
 
 /* Corações flutuantes de fundo */
@@ -76,42 +69,13 @@ body {
     transform: none;
 }
 
-/* Posicionamento e animação dos corações */
-.heart:nth-child(1) {
-    top: 10%;
-    left: 10%;
-    animation-delay: 0s;
-}
-
-.heart:nth-child(2) {
-    top: 20%;
-    right: 15%;
-    animation-delay: 1s;
-}
-
-.heart:nth-child(3) {
-    top: 50%;
-    left: 5%;
-    animation-delay: 2s;
-}
-
-.heart:nth-child(4) {
-    top: 70%;
-    right: 20%;
-    animation-delay: 3s;
-}
-
-.heart:nth-child(5) {
-    top: 30%;
-    left: 80%;
-    animation-delay: 4s;
-}
-
-.heart:nth-child(6) {
-    top: 80%;
-    left: 70%;
-    animation-delay: 5s;
-}
+/* Posicionamento dos corações */
+.heart:nth-child(1) { top: 10%; left: 10%; animation-delay: 0s; }
+.heart:nth-child(2) { top: 20%; right: 15%; animation-delay: 1s; }
+.heart:nth-child(3) { top: 50%; left: 5%; animation-delay: 2s; }
+.heart:nth-child(4) { top: 70%; right: 20%; animation-delay: 3s; }
+.heart:nth-child(5) { top: 30%; left: 80%; animation-delay: 4s; }
+.heart:nth-child(6) { top: 80%; left: 70%; animation-delay: 5s; }
 
 @keyframes float {
     0%, 100% {
@@ -124,231 +88,553 @@ body {
     }
 }
 
-/* Conteúdo principal */
-.content {
+/* Tela de pergunta inicial */
+.question-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    padding: 20px;
+}
+
+.question-container {
     background: rgba(255, 255, 255, 0.95);
     backdrop-filter: blur(10px);
-    border-radius: 20px;
-    box-shadow: var(--card-shadow);
-    padding: 30px 20px;
-    max-width: 400px;
-    width: 100%;
+    border-radius: 25px;
+    padding: 40px 30px;
     text-align: center;
+    box-shadow: var(--card-shadow);
+    max-width: 450px;
+    width: 100%;
+    animation: slideIn 0.8s ease-out;
     position: relative;
-    z-index: 2;
+    overflow: hidden;
 }
 
-/* Título principal */
-.hero {
-    margin-bottom: 30px;
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(50px) scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
 }
 
-.main-title {
+.main-question {
     font-family: 'Dancing Script', cursive;
-    font-size: 3.5rem;
+    font-size: 2.5rem;
     font-weight: 700;
-    margin-bottom: 15px;
-    line-height: 1.2;
-}
-
-.word {
-    display: inline-block;
-    animation: slideInUp 1s ease-out forwards;
-    opacity: 0;
-    transform: translateY(50px);
-}
-
-.word:nth-child(1) {
-    animation-delay: 0.2s;
     color: var(--primary-color);
-}
-
-.word:nth-child(2) {
-    animation-delay: 0.4s;
-    color: var(--secondary-color);
-}
-
-.word.love {
-    animation-delay: 0.6s;
-    color: var(--primary-color);
-    font-size: 4rem;
-    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
-}
-
-@keyframes slideInUp {
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-.subtitle {
-    opacity: 0;
-    animation: fadeIn 1s ease-out 1.2s forwards;
-}
-
-.subtitle p {
-    font-style: italic;
-    color: var(--light-text);
-    font-size: 0.9rem;
-}
-
-@keyframes fadeIn {
-    to {
-        opacity: 1;
-    }
-}
-
-/* Mensagem de amor */
-.love-message {
     margin-bottom: 30px;
+    line-height: 1.3;
+    animation: typewriter 2s steps(30) forwards;
 }
 
-.message-card {
-    opacity: 0;
-    animation: slideInUp 1s ease-out 1.5s forwards;
+@keyframes typewriter {
+    from { width: 0; }
+    to { width: 100%; }
 }
 
-.card-content h2 {
-    color: var(--primary-color);
-    margin-bottom: 15px;
-    font-size: 1.5rem;
-}
-
-.card-content p {
-    line-height: 1.6;
-    margin-bottom: 20px;
-    color: var(--text-color);
-}
-
-.love-quotes {
-    background: linear-gradient(135deg, var(--accent-color), rgba(255, 194, 209, 0.3));
-    padding: 15px;
-    border-radius: 15px;
-    margin: 20px 0;
-    border-left: 4px solid var(--primary-color);
-}
-
-.love-quotes blockquote {
-    font-style: italic;
-    font-size: 0.95rem;
-    color: var(--text-color);
-}
-
-/* Coração interativo */
-.interactive-heart {
+/* Botões */
+.buttons-container {
     display: flex;
     flex-direction: column;
-    align-items: center;
-    gap: 10px;
-    padding: 20px;
-    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
-    border-radius: 50px;
-    cursor: pointer;
-    transition: var(--transition);
-    margin: 20px auto;
-    max-width: 150px;
-    user-select: none;
+    gap: 15px;
+    margin-bottom: 20px;
+    position: relative;
+    min-height: 200px; /* Aumentado de 150px para 200px */
+    width: 100%;
 }
 
-.interactive-heart:hover {
-    transform: scale(1.05);
+.btn {
+    padding: 15px 30px;
+    border: none;
+    border-radius: 50px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    font-family: 'Poppins', sans-serif;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-yes {
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    color: white;
     box-shadow: 0 8px 25px rgba(255, 107, 157, 0.3);
 }
 
-.interactive-heart:active {
-    transform: scale(0.95);
+.btn-yes:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 35px rgba(255, 107, 157, 0.4);
 }
 
-.heart-emoji {
-    font-size: 2rem;
-    animation: heartbeat 1.5s infinite;
+.btn-no {
+    background: #f0f0f0;
+    color: var(--text-color);
+    border: 2px solid #ddd;
+    position: relative;
+    transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    z-index: 10;
 }
 
-@keyframes heartbeat {
-    0%, 100% {
-        transform: scale(1);
+.btn-no.escaping {
+    position: absolute !important;
+    z-index: 15;
+}
+
+.btn-no:hover {
+    background: #e0e0e0;
+    transform: scale(1.05);
+}
+
+.btn-no.shaking {
+    animation: shake 0.3s ease-in-out;
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+}
+
+/* Contador de tentativas */
+.attempts-counter {
+    font-size: 0.9rem;
+    color: var(--light-text);
+    font-style: italic;
+}
+
+/* Tela da carta */
+.letter-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 200;
+    padding: 20px;
+}
+
+.letter-container {
+    position: relative;
+    animation: letterAppear 1s ease-out;
+}
+
+@keyframes letterAppear {
+    from {
+        opacity: 0;
+        transform: scale(0.5) rotate(-10deg);
     }
-    50% {
-        transform: scale(1.1);
+    to {
+        opacity: 1;
+        transform: scale(1) rotate(0deg);
     }
 }
 
-.heart-text {
-    color: white;
-    font-size: 0.8rem;
-    font-weight: 600;
+/* Envelope */
+.letter-envelope {
+    width: 300px;
+    height: 200px;
+    position: relative;
+    cursor: pointer;
+    transition: var(--transition);
 }
 
-/* Seção de memórias */
-.memories {
-    margin-bottom: 30px;
-    opacity: 0;
-    animation: slideInUp 1s ease-out 1.8s forwards;
+.letter-envelope:hover {
+    transform: scale(1.05);
 }
 
-.memories h3 {
-    color: var(--primary-color);
-    margin-bottom: 20px;
-    font-size: 1.3rem;
+.envelope-body {
+    width: 100%;
+    height: 150px;
+    background: linear-gradient(135deg, #e8d5c4, #f4e4d6);
+    border-radius: 10px;
+    position: relative;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
 }
 
-.memory-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
+.envelope-front {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+}
+
+.envelope-heart {
+    font-size: 3rem;
+    margin-bottom: 10px;
+    animation: heartPulse 2s infinite;
+}
+
+@keyframes heartPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+}
+
+.envelope-text {
+    color: var(--text-color);
+    font-style: italic;
+    font-size: 0.9rem;
+}
+
+.envelope-flap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 80px;
+    background: linear-gradient(135deg, #d4b896, #e8d5c4);
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+    border-radius: 10px 10px 0 0;
+    transition: var(--transition);
+    transform-origin: top center;
+}
+
+.letter-envelope.opening .envelope-flap {
+    transform: rotateX(180deg);
+}
+
+/* Conteúdo da carta */
+.letter-content {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 90vw;
+    max-width: 500px;
+    max-height: 80vh;
+    overflow-y: auto;
+    animation: letterOpen 0.8s ease-out;
+}
+
+@keyframes letterOpen {
+    from {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.8);
+    }
+    to {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+    }
+}
+
+/* Gatinho Mikasa */
+.cat-mikasa {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    z-index: 1000;
+    animation: catWalk 15s linear infinite;
+    transform-origin: center;
+}
+
+.cat-body {
+    position: relative;
+    transform: scale(0.6);
+}
+
+.cat-head {
+    width: 40px;
+    height: 35px;
+    background: #ff9999;
+    border-radius: 50% 50% 45% 45%;
+    position: relative;
+    margin-bottom: -5px;
+    z-index: 2;
+}
+
+.cat-ears {
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
     gap: 15px;
 }
 
-.memory-item {
-    background: rgba(255, 255, 255, 0.8);
-    padding: 15px 10px;
+.cat-ear {
+    width: 12px;
+    height: 15px;
+    background: #ff7777;
+    border-radius: 50% 50% 0 0;
+    position: relative;
+}
+
+.cat-ear::after {
+    content: '';
+    position: absolute;
+    top: 3px;
+    left: 2px;
+    width: 8px;
+    height: 10px;
+    background: #ffaaaa;
+    border-radius: 50% 50% 0 0;
+}
+
+.cat-face {
+    position: absolute;
+    top: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.cat-eyes {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 3px;
+    justify-content: center;
+}
+
+.cat-eye {
+    width: 6px;
+    height: 6px;
+    background: #333;
+    border-radius: 50%;
+    animation: catBlink 3s infinite;
+}
+
+@keyframes catBlink {
+    0%, 90%, 100% { transform: scaleY(1); }
+    95% { transform: scaleY(0.1); }
+}
+
+.cat-nose {
+    width: 4px;
+    height: 3px;
+    background: #ff5555;
+    border-radius: 50%;
+    margin: 0 auto 2px;
+}
+
+.cat-whiskers {
+    position: absolute;
+    top: -2px;
+}
+
+.cat-whiskers.left {
+    left: -15px;
+}
+
+.cat-whiskers.right {
+    right: -15px;
+}
+
+.cat-whiskers::before,
+.cat-whiskers::after {
+    content: '';
+    position: absolute;
+    width: 12px;
+    height: 1px;
+    background: #666;
+    border-radius: 1px;
+}
+
+.cat-whiskers.left::before {
+    top: 0;
+    transform: rotate(15deg);
+}
+
+.cat-whiskers.left::after {
+    top: 4px;
+    transform: rotate(-15deg);
+}
+
+.cat-whiskers.right::before {
+    top: 0;
+    transform: rotate(-15deg);
+}
+
+.cat-whiskers.right::after {
+    top: 4px;
+    transform: rotate(15deg);
+}
+
+.cat-torso {
+    width: 35px;
+    height: 25px;
+    background: #ff9999;
     border-radius: 15px;
-    transition: var(--transition);
-    border: 2px solid transparent;
+    position: relative;
+    margin: 0 auto;
 }
 
-.memory-item:hover {
-    transform: translateY(-5px);
-    border-color: var(--primary-color);
-    background: rgba(255, 255, 255, 1);
+.cat-legs {
+    display: flex;
+    justify-content: space-between;
+    margin-top: -3px;
+    padding: 0 5px;
 }
 
-.memory-icon {
-    font-size: 1.5rem;
-    margin-bottom: 8px;
+.cat-leg {
+    width: 6px;
+    height: 12px;
+    background: #ff7777;
+    border-radius: 3px;
+    animation: catLegMove 1s infinite alternate;
 }
 
-.memory-item p {
-    font-size: 0.8rem;
-    color: var(--text-color);
-    font-weight: 500;
+.cat-leg:nth-child(1),
+.cat-leg:nth-child(3) {
+    animation-delay: 0s;
 }
 
-/* Footer */
-.footer {
-    opacity: 0;
-    animation: slideInUp 1s ease-out 2.1s forwards;
+.cat-leg:nth-child(2),
+.cat-leg:nth-child(4) {
+    animation-delay: 0.5s;
 }
 
-.footer p {
+@keyframes catLegMove {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(2px); }
+}
+
+.cat-tail {
+    position: absolute;
+    top: 15px;
+    right: -8px;
+    width: 3px;
+    height: 20px;
+    background: #ff7777;
+    border-radius: 2px;
+    transform-origin: top;
+    animation: catTailWag 2s ease-in-out infinite;
+}
+
+@keyframes catTailWag {
+    0%, 100% { transform: rotate(10deg); }
+    50% { transform: rotate(-20deg); }
+}
+
+.cat-name {
+    text-align: center;
+    font-size: 0.7rem;
+    color: var(--primary-color);
+    font-weight: 600;
+    margin-top: 5px;
+    text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.8);
+}
+
+/* Animação de caminhada do gato */
+@keyframes catWalk {
+    0% {
+        left: -60px;
+        transform: scaleX(1);
+    }
+    25% {
+        left: calc(25% - 30px);
+        transform: scaleX(1);
+    }
+    50% {
+        left: calc(50% - 30px);
+        transform: scaleX(-1);
+    }
+    75% {
+        left: calc(75% - 30px);
+        transform: scaleX(-1);
+    }
+    100% {
+        left: calc(100% + 20px);
+        transform: scaleX(-1);
+    }
+}
+
+.letter-paper {
+    background: var(--letter-bg);
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+    font-size: 1rem;
+    line-height: 1.6;
+    position: relative;
+}
+
+.letter-paper::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 40px;
+    width: 2px;
+    height: 100%;
+    background: #ff6b9d;
+    opacity: 0.3;
+}
+
+.letter-header {
+    text-align: center;
+    margin-bottom: 25px;
+    border-bottom: 2px solid var(--accent-color);
+    padding-bottom: 15px;
+}
+
+.letter-header h2 {
+    font-family: 'Dancing Script', cursive;
+    font-size: 2rem;
+    color: var(--primary-color);
     margin-bottom: 5px;
+}
+
+.date {
     color: var(--light-text);
+    font-size: 0.9rem;
+    font-style: italic;
+}
+
+.letter-body p {
+    margin-bottom: 15px;
+    text-align: justify;
+}
+
+.letter-final {
+    font-weight: 600;
+    color: var(--primary-color);
+    text-align: center;
+    font-size: 1.1rem;
+    margin-top: 20px;
+}
+
+.letter-footer {
+    text-align: center;
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 2px solid var(--accent-color);
 }
 
 .signature {
     font-family: 'Dancing Script', cursive;
-    font-size: 1.5rem;
+    font-size: 1.8rem;
     color: var(--primary-color);
     font-weight: 700;
+    margin: 10px 0;
 }
 
-.date {
-    font-size: 0.8rem;
+.ps {
+    font-size: 0.9rem;
+    font-style: italic;
     color: var(--light-text);
-    margin-top: 10px;
+    margin-top: 15px;
 }
 
-/* Efeito de estrelinhas */
+.btn-close {
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    color: white;
+    margin-top: 20px;
+    width: 100%;
+}
+
+/* Efeitos especiais */
 .sparkles {
     position: fixed;
     top: 0;
@@ -356,18 +642,18 @@ body {
     width: 100%;
     height: 100%;
     pointer-events: none;
-    z-index: 10;
+    z-index: 1000;
 }
 
 .sparkle {
     position: absolute;
     color: #ffd700;
-    font-size: 1rem;
+    font-size: 1.2rem;
     opacity: 0;
-    animation: sparkle 2s ease-out forwards;
+    animation: sparkleAnimation 2s ease-out forwards;
 }
 
-@keyframes sparkle {
+@keyframes sparkleAnimation {
     0% {
         opacity: 0;
         transform: scale(0) rotate(0deg);
@@ -382,50 +668,104 @@ body {
     }
 }
 
-/* Responsividade para tablets */
-@media (min-width: 768px) {
-    .content {
-        max-width: 500px;
-        padding: 40px 30px;
+/* Responsividade */
+@media (max-width: 768px) {
+    .question-container {
+        padding: 30px 20px;
     }
     
-    .main-title {
-        font-size: 4rem;
+    .buttons-container {
+        min-height: 160px; /* Aumentado de 120px para 160px */
     }
     
-    .word.love {
-        font-size: 4.5rem;
+    .main-question {
+        font-size: 2rem;
     }
     
-    .memory-grid {
-        gap: 20px;
+    .letter-envelope {
+        width: 250px;
+        height: 170px;
     }
     
-    .memory-item {
-        padding: 20px 15px;
+    .envelope-body {
+        height: 120px;
+    }
+    
+    .letter-paper {
+        padding: 20px;
+        font-size: 0.9rem;
+    }
+    
+    .letter-header h2 {
+        font-size: 1.6rem;
+    }
+    
+    /* Gatinho menor em mobile */
+    .cat-mikasa {
+        animation: catWalkMobile 12s linear infinite;
+    }
+    
+    .cat-body {
+        transform: scale(0.5);
+    }
+    
+    @keyframes catWalkMobile {
+        0% {
+            left: -50px;
+            transform: scaleX(1);
+        }
+        25% {
+            left: calc(30% - 25px);
+            transform: scaleX(1);
+        }
+        50% {
+            left: calc(60% - 25px);
+            transform: scaleX(-1);
+        }
+        75% {
+            left: calc(85% - 25px);
+            transform: scaleX(-1);
+        }
+        100% {
+            left: calc(100% + 20px);
+            transform: scaleX(-1);
+        }
     }
 }
 
-/* Responsividade para desktop */
-@media (min-width: 1024px) {
-    .content {
-        max-width: 600px;
-        padding: 50px 40px;
+@media (max-width: 480px) {
+    .question-container {
+        padding: 25px 15px;
     }
     
-    .main-title {
-        font-size: 5rem;
+    .buttons-container {
+        min-height: 140px; /* Aumentado de 100px para 140px */
     }
     
-    .word.love {
-        font-size: 5.5rem;
+    .main-question {
+        font-size: 1.8rem;
     }
     
-    .card-content p {
-        font-size: 1.1rem;
+    .btn {
+        font-size: 1rem;
+        padding: 12px 25px;
     }
     
-    .love-quotes blockquote {
-        font-size: 1.1rem;
+    .letter-envelope {
+        width: 200px;
+        height: 140px;
+    }
+    
+    .envelope-heart {
+        font-size: 2.5rem;
+    }
+    
+    /* Gatinho ainda menor em telas muito pequenas */
+    .cat-body {
+        transform: scale(0.4);
+    }
+    
+    .cat-name {
+        font-size: 0.6rem;
     }
 }
